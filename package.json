@@ -1,0 +1,22 @@
+{
+  "name": "campusfind",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CampusFind - Smart Lost & Found Portal (monorepo root: git hooks + shared scripts only, no app code here)",
+  "scripts": {
+    "prepare": "husky",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "seed": "npm --prefix backend run seed",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "devDependencies": {
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10"
+  },
+  "lint-staged": {
+    "backend/**/*.js": ["prettier --write", "eslint --fix"],
+    "frontend/**/*.{ts,tsx}": ["prettier --write", "eslint --fix"]
+  }
+}

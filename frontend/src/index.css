@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 25% 96%;
+    --foreground: 240 30% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 30% 14%;
+    --primary: 36 87% 59%;
+    --primary-foreground: 240 30% 10%;
+    --secondary: 240 15% 92%;
+    --secondary-foreground: 240 30% 14%;
+    --muted: 240 15% 92%;
+    --muted-foreground: 240 10% 45%;
+    --accent: 168 55% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 6 78% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 15% 87%;
+    --input: 240 15% 87%;
+    --ring: 36 87% 59%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 240 45% 10%;
+    --foreground: 250 40% 95%;
+    --card: 240 35% 14%;
+    --card-foreground: 250 40% 95%;
+    --primary: 36 87% 59%;
+    --primary-foreground: 240 30% 10%;
+    --secondary: 240 25% 18%;
+    --secondary-foreground: 250 40% 95%;
+    --muted: 240 25% 18%;
+    --muted-foreground: 240 15% 65%;
+    --accent: 168 55% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 6 78% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 25% 22%;
+    --input: 240 25% 22%;
+    --ring: 36 87% 59%;
+  }
+
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: radial-gradient(circle at 20% -10%, hsl(var(--primary) / 0.08), transparent 40%);
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { background: hsl(var(--primary) / 0.35); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Glassmorphism surface used across dashboard cards & nav */
+  .glass {
+    @apply bg-card/70 backdrop-blur-md border border-border/60 shadow-glass;
+  }
+
+  /* Signature element: campus ID lanyard tag card — used for item cards.
+     A punch-hole + clip notch at the top evokes a physical lost-item tag. */
+  .tag-card {
+    position: relative;
+    border-radius: 1rem;
+    padding-top: 1.75rem;
+  }
+  .tag-card::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.7rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: hsl(var(--muted-foreground) / 0.25);
+  }
+  .tag-card::after {
+    content: "";
+    position: absolute;
+    top: 0.68rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: hsl(var(--background));
+    box-shadow: inset 0 0 0 1px hsl(var(--muted-foreground) / 0.35);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.4); border-radius: 999px; }
+}
